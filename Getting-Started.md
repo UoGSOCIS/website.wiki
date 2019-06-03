@@ -31,6 +31,17 @@ use socis;
      db: "socis"
    }]
  });
+
+// the testing db account
+use mocha_test;
+ db.createUser({
+   user: "testUser",
+   pwd: "testPassword",
+   roles: [{
+     role: "readWrite",
+     db: "mocha_test"
+   }]
+ });
 ```
 
 8. Set the `aud` value in the `config.ini` file to the google client id
