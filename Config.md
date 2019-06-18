@@ -56,11 +56,20 @@ application. Configuration options and an example configuration are below.
 | Property | Description |
 | :------- | :---------- |
 | aud | (string) The expected value for the `aud` claim in the JSON Web Tokens |
+| iss | (string) A string that is the valid issuer for the token |
+| publicKey | (string) This is the path to RSA public key used to verify signatures, for the authentication system within the site |
+| privateKey | (string this key must match the `publicKey`. This is the path to RSA private key used to sign tokens within the site |
+
+
+**google**
+
+| Property | Description |
+| :------- | :---------- |
+| aud | (string) The expected value for the `aud` claim in the JSON Web Tokens |
 | iss | ([string]) An array of strings that contain the valid issuers for the token |
 | keyURL | (string) the URL where the JSON Web Key can be retrieved from to verify the JWT signature |
 | publicKey | (string) optional, if this is present then the `keyURL` will not be used. This is the path to RSA public key used to verify signatures |
 | privateKey | (string) optional, this key must match the `publicKey`. This is the path to RSA private key used to sign tokens |
-
 
 ### Example config.ini
 
@@ -92,8 +101,14 @@ secret = keyboard cat
 
 [jwt]
 aud=socis.ca
+iss=socis.ca
+publicKey=authentication/public.pem
+privateKey=authentication/private.rsa
+
+[google]
+keyURL=https://www.googleapis.com/oauth2/v3/certs
 iss[]=accounts.google.com
 iss[]=https://accounts.google.com
-keyURL=https://www.googleapis.com/oauth2/v3/certs
+aud=<google client id>
 
 ```
