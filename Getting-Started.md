@@ -5,13 +5,29 @@ This is a list of steps to take to get started on the project:
 3. Install [mongodb](https://www.mongodb.com/download-center/community)
 4. run `npm install` to download all the dependancies
 5. stop git from tracking the config file changes `git update-index --assume-unchanged config.ini`
-6. generate RSA keys for running the tests
+6. Generate certificates
 
-Mac or Linux or windows from `git-bash` or the linux sub system:
+    Mac or Linux or windows from `git-bash` or the linux sub system:
 
-`openssl genrsa -out test/private.rsa 4096` 
+    1. generate RSA keys for running the tests
 
-`openssl rsa -in test/private.rsa -pubout > test/public.pem`
+    **mock google certificates:**
+
+    `openssl genrsa -out test/public_mock_google.rsa 4096` 
+
+    `openssl rsa -in test/public_mock_google.rsa -pubout > test/public_mock_google.pem`
+
+    **testing JWT certificates:**
+
+    `openssl genrsa -out test/private_auth.rsa 4096` 
+
+    `openssl rsa -in test/private_auth.rsa -pubout > test/public_auth.pem`
+
+    2. generate RSA keys for running the the app normally
+
+    `openssl genrsa -out authentication/private.rsa 4096` 
+
+    `openssl rsa -in authentication/private.rsa -pubout > authentication/public.pem`
 
 7. Create the mongo database user
 
